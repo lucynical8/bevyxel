@@ -10,6 +10,7 @@ pub struct Controls;
 
 #[derive(Resource)]
 pub struct Settings {
+    pub reach: f32,
     pub speed: f32,
     pub sens: f32,
     pub fov: f32,

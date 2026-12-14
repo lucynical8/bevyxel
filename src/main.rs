@@ -4,6 +4,7 @@ use bevy::window::WindowResizeConstraints;
 mod raycast;
 mod camera;
 mod player;
+mod atlas;
 mod bmesh;
 mod chunk;
 mod scene;
@@ -27,6 +28,7 @@ fn main() {
             player::Player,
         ))
         .insert_resource(camera::Settings {
+            reach: 6.0,
             speed: 5.0,
             sens: 0.0035,
             fov: 80.0,
