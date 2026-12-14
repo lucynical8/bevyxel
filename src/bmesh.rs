@@ -1,67 +1,20 @@
 use bevy::{
-    prelude::*,
     asset::RenderAssetUsages,
     mesh::{Indices, PrimitiveTopology},
+    prelude::*,
 };
 
 use crate::chunk::Chunk;
 
-pub fn build(chunk: &Chunk, palette: &[Color]) -> Mesh {
+pub fn build(chunk: &Chunk) -> Mesh {
+    #[rustfmt::skip]
     let faces: [(IVec3, [[f32; 3]; 4]); 6] = [
-        (
-            IVec3::X,
-            [
-                [1.0, 0.0, 1.0],
-                [1.0, 0.0, 0.0],
-                [1.0, 1.0, 0.0],
-                [1.0, 1.0, 1.0],
-            ],
-        ),
-        (
-            IVec3::NEG_X,
-            [
-                [0.0, 0.0, 0.0],
-                [0.0, 0.0, 1.0],
-                [0.0, 1.0, 1.0],
-                [0.0, 1.0, 0.0],
-            ],
-        ),
-        (
-            IVec3::Y,
-            [
-                [0.0, 1.0, 1.0],
-                [1.0, 1.0, 1.0],
-                [1.0, 1.0, 0.0],
-                [0.0, 1.0, 0.0],
-            ],
-        ),
-        (
-            IVec3::NEG_Y,
-            [
-                [0.0, 0.0, 0.0],
-                [1.0, 0.0, 0.0],
-                [1.0, 0.0, 1.0],
-                [0.0, 0.0, 1.0],
-            ],
-        ),
-        (
-            IVec3::Z,
-            [
-                [0.0, 0.0, 1.0],
-                [1.0, 0.0, 1.0],
-                [1.0, 1.0, 1.0],
-                [0.0, 1.0, 1.0],
-            ],
-        ),
-        (
-            IVec3::NEG_Z,
-            [
-                [1.0, 0.0, 0.0],
-                [0.0, 0.0, 0.0],
-                [0.0, 1.0, 0.0],
-                [1.0, 1.0, 0.0],
-            ],
-        ),
+        (IVec3::X, [[1.0, 0.0, 1.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [1.0, 1.0, 1.0]]),
+        (IVec3::NEG_X, [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 1.0], [0.0, 1.0, 0.0]]),
+        (IVec3::Y, [[0.0, 1.0, 1.0], [1.0, 1.0, 1.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0]]),
+        (IVec3::NEG_Y, [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 0.0, 1.0], [0.0, 0.0, 1.0]]),
+        (IVec3::Z, [[0.0, 0.0, 1.0], [1.0, 0.0, 1.0], [1.0, 1.0, 1.0], [0.0, 1.0, 1.0]]),
+        (IVec3::NEG_Z, [[1.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 1.0, 0.0], [1.0, 1.0, 0.0]]),
     ];
     let mut poss = Vec::new();
     let mut norms = Vec::new();
@@ -75,7 +28,7 @@ pub fn build(chunk: &Chunk, palette: &[Color]) -> Mesh {
                 if id == 0 {
                     continue;
                 }
-                let rgba = palette[id as usize - 1].to_linear().to_f32_array();
+                let rgba = chunk.pal[id as usize - 1].to_linear().to_f32_array();
                 for (norm, corners) in &faces {
                     if chunk.get(pos + *norm) != 0 {
                         continue;

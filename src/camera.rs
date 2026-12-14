@@ -21,7 +21,7 @@ impl Plugin for Controls {
     }
 }
 
-fn control(
+pub fn control(
     time: Res<Time>,
     keys: Res<ButtonInput<KeyCode>>,
     mouse: Res<AccumulatedMouseMotion>,

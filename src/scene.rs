@@ -1,18 +1,18 @@
 use bevy::prelude::*;
 
-use crate::{chmesh, chunk::Chunk};
+use crate::{bmesh, chunk::Chunk};
 
 pub fn setup(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
-    let palette = [
+    let pal = vec![
         Color::srgb(0.30, 0.40, 0.40),
         Color::srgb(0.45, 0.50, 0.50),
         Color::WHITE,
     ];
-    let mut chunk = Chunk::new(UVec3::new(16, 5, 16));
+    let mut chunk = Chunk::new(UVec3::new(16, 5, 16), pal);
     chunk.set(IVec3::new(8, 1, 8), 3);
     for x in 2..=14 {
         for z in 2..=14 {
@@ -27,8 +27,10 @@ pub fn setup(
             chunk.set(IVec3::new(x, y, 5), 3);
         }
     }
+    let mesh = meshes.add(bmesh::build(&chunk));
     commands.spawn((
-        Mesh3d(meshes.add(chmesh::build(&chunk, &palette))),
+        chunk,
+        Mesh3d(mesh),
         MeshMaterial3d(materials.add(Color::WHITE)),
         Transform::from_xyz(-8.5, -1.5, -8.5),
     ));

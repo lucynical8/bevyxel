@@ -1,15 +1,18 @@
 use bevy::prelude::*;
 
+#[derive(Component)]
 pub struct Chunk {
     pub dim: UVec3,
+    pub pal: Vec<Color>,
     blocks: Vec<u8>,
 }
 
 impl Chunk {
-    pub fn new(dim: UVec3) -> Self {
+    pub fn new(dim: UVec3, pal: Vec<Color>) -> Self {
         let len = (dim.x * dim.y * dim.z) as usize;
         Self {
             dim,
+            pal,
             blocks: vec![0; len],
         }
     }

@@ -1,8 +1,10 @@
 use bevy::prelude::*;
 use bevy::window::WindowResizeConstraints;
 
+mod raycast;
 mod camera;
-mod chmesh;
+mod player;
+mod bmesh;
 mod chunk;
 mod scene;
 
@@ -22,6 +24,7 @@ fn main() {
                 ..default()
             }),
             camera::Controls,
+            player::Player,
         ))
         .insert_resource(camera::Settings {
             speed: 5.0,
