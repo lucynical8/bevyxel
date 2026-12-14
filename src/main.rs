@@ -8,6 +8,8 @@ mod atlas;
 mod bmesh;
 mod chunk;
 mod scene;
+mod uihub;
+mod widget;
 
 fn main() {
     App::new()
@@ -26,6 +28,7 @@ fn main() {
             }),
             camera::Controls,
             player::Player,
+            uihub::Ui,
         ))
         .insert_resource(camera::Settings {
             reach: 6.0,

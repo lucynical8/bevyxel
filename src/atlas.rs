@@ -16,6 +16,10 @@ impl Atlas {
         let tiles = self.tiles as f32;
         ((id - 1) as f32 / tiles, id as f32 / tiles)
     }
+
+    pub fn rect(&self, id: u8) -> Rect {
+        Rect::new((id - 1) as f32 * 16.0, 0.0, id as f32 * 16.0, 16.0)
+    }
 }
 
 pub fn make(images: &mut Assets<Image>) -> Atlas {
