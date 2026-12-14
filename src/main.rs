@@ -2,6 +2,8 @@ use bevy::prelude::*;
 use bevy::window::WindowResizeConstraints;
 
 mod camera;
+mod chmesh;
+mod chunk;
 mod scene;
 
 fn main() {

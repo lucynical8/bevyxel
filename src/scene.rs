@@ -1,40 +1,35 @@
 use bevy::prelude::*;
 
+use crate::{chmesh, chunk::Chunk};
+
 pub fn setup(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
-    let mesh = meshes.add(Cuboid::default());
-    let block = materials.add(Color::WHITE);
-    let floor = [
-        materials.add(Color::srgb(0.30, 0.40, 0.40)),
-        materials.add(Color::srgb(0.45, 0.50, 0.50)),
+    let palette = [
+        Color::srgb(0.30, 0.40, 0.40),
+        Color::srgb(0.45, 0.50, 0.50),
+        Color::WHITE,
     ];
-    commands.spawn((
-        Mesh3d(mesh.clone()),
-        MeshMaterial3d(block.clone()),
-    ));
-    for x in -6i32..=6 {
-        for z in -6i32..=6 {
-            let color = ((x + z) & 1) as usize;
-            commands.spawn((
-                Mesh3d(mesh.clone()),
-                MeshMaterial3d(floor[color].clone()),
-                Transform::from_xyz(x as f32, -1.0, z as f32),
-            ));
+    let mut chunk = Chunk::new(UVec3::new(16, 5, 16));
+    chunk.set(IVec3::new(8, 1, 8), 3);
+    for x in 2..=14 {
+        for z in 2..=14 {
+            chunk.set(IVec3::new(x, 0, z), ((x + z) & 1) as u8 + 1);
         }
     }
-    for x in -3i32..=3 {
-        for y in 0..=3 {
-            if x.abs() != 3 && y != 3 {
+    for x in 5..=11 {
+        for y in 1..=4 {
+            if x != 5 && x != 11 && y != 4 {
                 continue;
             }
-            commands.spawn((
-                Mesh3d(mesh.clone()),
-                MeshMaterial3d(block.clone()),
-                Transform::from_xyz(x as f32, y as f32, -3.0),
-            ));
+            chunk.set(IVec3::new(x, y, 5), 3);
         }
     }
+    commands.spawn((
+        Mesh3d(meshes.add(chmesh::build(&chunk, &palette))),
+        MeshMaterial3d(materials.add(Color::WHITE)),
+        Transform::from_xyz(-8.5, -1.5, -8.5),
+    ));
 }
