@@ -8,6 +8,13 @@ use bevy::{
 
 pub struct Controls;
 
+#[derive(Resource)]
+pub struct Settings {
+    pub speed: f32,
+    pub sens: f32,
+    pub fov: f32,
+}
+
 impl Plugin for Controls {
     fn build(&self, app: &mut App) {
         app.add_systems(Update, control);
@@ -19,8 +26,9 @@ fn control(
     keys: Res<ButtonInput<KeyCode>>,
     mouse: Res<AccumulatedMouseMotion>,
     buttons: Res<ButtonInput<MouseButton>>,
-    window: Single<(&Window, &mut CursorOptions), With<PrimaryWindow>>,
     mut camera: Single<&mut Transform, With<Camera3d>>,
+    window: Single<(&Window, &mut CursorOptions), With<PrimaryWindow>>,
+    settings: Res<Settings>,
 ) {
     let (window, mut cursor) = window.into_inner();
     if !window.focused || keys.just_pressed(KeyCode::Escape) {
@@ -36,9 +44,9 @@ fn control(
         return;
     }
     let (yaw, pitch, _) = camera.rotation.to_euler(EulerRot::YXZ);
-    let yaw = yaw - mouse.delta.x * 0.0025;
+    let yaw = yaw - mouse.delta.x * settings.sens;
     let limit = FRAC_PI_2 - 0.01;
-    let pitch = (pitch - mouse.delta.y * 0.0025).clamp(-limit, limit);
+    let pitch = (pitch - mouse.delta.y * settings.sens).clamp(-limit, limit);
     camera.rotation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, 0.0);
     let mut dir = Vec3::ZERO;
     if keys.pressed(KeyCode::KeyW) {
@@ -60,5 +68,5 @@ fn control(
         dir.y -= 1.0;
     }
     let dir = Quat::from_rotation_y(yaw) * dir.normalize_or_zero();
-    camera.translation += dir * 5.0 * time.delta_secs();
+    camera.translation += dir * settings.speed * time.delta_secs();
 }
