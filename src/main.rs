@@ -1,11 +1,26 @@
 use bevy::prelude::*;
+use bevy::window::WindowResizeConstraints;
 
 mod camera;
 mod scene;
 
 fn main() {
     App::new()
-        .add_plugins((DefaultPlugins, camera::Controls))
+        .add_plugins((
+            DefaultPlugins.set(WindowPlugin {
+                primary_window: Some(Window {
+                    resolution: (1200, 800).into(),
+                    resize_constraints: WindowResizeConstraints {
+                        min_width: 900.0,
+                        min_height: 600.0,
+                        ..default()
+                    },
+                    ..default()
+                }),
+                ..default()
+            }),
+            camera::Controls,
+        ))
         .insert_resource(camera::Settings {
             speed: 5.0,
             sens: 0.0035,
