@@ -8,7 +8,7 @@ fn main() {
         .insert_resource(camera::Settings {
             speed: 5.0,
             sens: 0.003,
-            fov: 45.0,
+            fov: 80.0,
         })
         .insert_resource(ClearColor(Color::srgb(0.10, 0.15, 0.30)))
         .add_systems(Startup, setup)
